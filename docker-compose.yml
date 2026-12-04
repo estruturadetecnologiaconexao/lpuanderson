@@ -1,0 +1,11 @@
+services:
+  lp-uanderson-diagonal:
+    build: .
+    image: conexao/lp-uanderson-diagonal:latest
+    container_name: lp-uanderson-diagonal
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    env_file:
+      - path: .env
+        required: false   # sem .env usa os padrões do Dockerfile
