@@ -26,7 +26,7 @@ export const proof = {
   title: 'Isso aqui não é foto de banco de imagem. É o meu dia a dia.',
   // Sem legenda visível: `label` serve só para leitor de tela e tracking. Ordem = ordem na página.
   videos: [
-    { label: 'Vídeo de campo 1 (drone)', src: '/media/campo-drone.mp4', poster: '/media/campo-drone.webp' },
+    { label: 'Vídeo de campo 1 (drone)', src: '/media/campo-drone.mp4', poster: '/media/campo-drone-capa.webp' },
     { label: 'Vídeo de campo 2', src: '/media/campo-02.mp4', poster: '/media/campo-02.webp' },
     { label: 'Vídeo de campo 3', src: '/media/campo-03.mp4', poster: '/media/campo-03.webp' },
   ],
