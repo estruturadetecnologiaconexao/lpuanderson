@@ -80,8 +80,6 @@ export const diff = {
   common: { label: 'O comum no mercado', items: ['Visita pontual', 'Recomendação e retorno só semanas depois', 'Pouca convivência com o dia a dia da área'] },
   mine: { label: 'Como eu trabalho', items: ['Presença frequente no campo', 'Ajuste conforme a planta responde', 'Conversa direta, na língua do produtor'] },
   closing: 'Não é ir mais vezes por ir. É estar lá quando a decisão importa.',
-  // TROCAR: Uanderson conversando com um produtor
-  image: { src: null, alt: 'Uanderson conversando com produtor no pomar' },
 }
 
 export const faq = [

@@ -168,7 +168,7 @@ export function Differential() {
     <section id="diferencial" aria-labelledby="dif-title" className="section bg-mata text-creme">
       <div className="container-page">
         <Reveal as="h2" id="dif-title" className="max-w-3xl text-[2rem] font-extrabold sm:text-5xl">{diff.title}</Reveal>
-        <div className="mt-12 grid gap-5 lg:grid-cols-[1fr_1fr_0.9fr]">
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
           <Reveal className="rounded-2xl bg-white/[0.04] p-7 ring-1 ring-white/10">
             <h3 className="text-lg font-semibold text-creme/55">{diff.common.label}</h3>
             <ul className="mt-5 space-y-4">
@@ -184,9 +184,6 @@ export function Differential() {
                 <li key={t} className="flex gap-3"><CheckIcon className="mt-1 h-5 w-5 shrink-0" />{t}</li>
               ))}
             </ul>
-          </Reveal>
-          <Reveal delay={200} className="min-h-[260px] overflow-hidden rounded-2xl">
-            <Media src={diff.image.src} alt={diff.image.alt} />
           </Reveal>
         </div>
         <Reveal as="p" className="mt-12 max-w-3xl font-display text-2xl font-bold leading-snug text-manga sm:text-3xl">{diff.closing}</Reveal>
