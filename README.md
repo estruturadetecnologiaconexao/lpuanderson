@@ -1,9 +1,7 @@
 # LP Uanderson Souza · Consultoria em manejo da manga
 
 Página de captação (React + Vite + Tailwind) servida por nginx em Docker.
-> **Variante: Scroll Diagonal.** Igual à base, com duas adições:
-> 1. Nova seção `src/components/DiagonalBand.jsx` entre o topo e a prova de campo: duas faixas inclinadas (−4° e 3°) que cruzam a tela em diagonais opostas conforme a rolagem.
-> 2. As 6 fotos da seção 02 deslizam na diagonal dentro da própria moldura (`src/hooks/useDiagonalGallery.js`).
+> **Variante: Scroll Diagonal.** Igual à base, com uma adição: a seção `src/components/DiagonalBand.jsx` entre o topo e a prova de campo, com duas faixas inclinadas (−4° e 3°) que cruzam a tela em diagonais opostas conforme a rolagem.
 >
 > Motor em `src/lib/diagonal.js`: um único `requestAnimationFrame` com lerp, só `translate3d`/`rotate`/`scale`, amplitude a 40% abaixo de 768px, desligado com "reduzir movimento". Container com `overflow: clip`, sem rolagem lateral. Porta padrão: **8081**.
 

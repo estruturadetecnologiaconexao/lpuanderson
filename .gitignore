@@ -1,0 +1,6 @@
+node_modules/
+dist/
+
+# vídeos/fotos brutos (originais pesados); as versões comprimidas ficam em public/media
+/*.mp4
+/*.jpg

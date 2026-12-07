@@ -24,19 +24,16 @@ export const form = {
 
 export const proof = {
   title: 'Isso aqui não é foto de banco de imagem. É o meu dia a dia.',
+  // Sem legenda visível: `label` serve só para leitor de tela e tracking. Ordem = ordem na página.
   videos: [
-    { caption: 'Poda: a primeira decisão do ciclo', src: null, poster: null },
-    { caption: 'Indução floral: flor ou folha', src: null, poster: null },
-    { caption: 'O que eu observo quando chego num pomar', src: null, poster: null },
+    { label: 'Vídeo de campo 1 (drone)', src: '/media/campo-drone.mp4', poster: '/media/campo-drone.webp' },
+    { label: 'Vídeo de campo 2', src: '/media/campo-02.mp4', poster: '/media/campo-02.webp' },
+    { label: 'Vídeo de campo 3', src: '/media/campo-03.mp4', poster: '/media/campo-03.webp' },
   ],
-  photos: [
-    { alt: 'Uanderson analisando ramo', src: null },
-    { alt: 'Conversa com produtor', src: null },
-    { alt: 'Mãos na gema', src: null },
-    { alt: 'Pomar em florada', src: null },
-    { alt: 'Inspeção de folha', src: null },
-    { alt: 'Caminhada entre as linhas', src: null },
-  ],
+  instagram: {
+    text: 'Tem muito mais do dia a dia no campo no meu Instagram.',
+    button: 'Ver mais no Instagram',
+  },
   // Só entra no ar com depoimentos reais e autorizados: { name, place, video, poster }
   testimonials: [],
 }
@@ -58,10 +55,10 @@ export const about = {
 export const pains = {
   title: 'Onde a safra costuma se perder',
   items: [
-    { title: 'Veio folha onde era pra vir flor', text: 'Na indução floral a planta decide entre flor e folha. Quando vem folha, a produtividade daquela safra vai embora.', src: null },
-    { title: 'A chuva chegou na florada', text: 'No Vale, as chuvas vão de dezembro a maio. Chuva na florada e na frutificação pede atenção redobrada contra doenças.', src: null },
-    { title: 'A mistura queimou a folha', text: 'Produtos que não combinam na mesma calda causam fitotoxidez: folha queimada, mancha, flor perdida.', src: null },
-    { title: 'A mesma água o ano inteiro', text: 'Cada fase da mangueira pede um manejo de irrigação. Água fora de hora puxa folha, enfraquece a florada e pesa no fruto.', src: null },
+    { title: 'Veio folha onde era pra vir flor', text: 'Na indução floral a planta decide entre flor e folha. Quando vem folha, a produtividade daquela safra vai embora.' },
+    { title: 'A chuva chegou na florada', text: 'No Vale, as chuvas vão de dezembro a maio. Chuva na florada e na frutificação pede atenção redobrada contra doenças.' },
+    { title: 'A mistura queimou a folha', text: 'Produtos que não combinam na mesma calda causam fitotoxidez: folha queimada, mancha, flor perdida.' },
+    { title: 'A mesma água o ano inteiro', text: 'Cada fase da mangueira pede um manejo de irrigação. Água fora de hora puxa folha, enfraquece a florada e pesa no fruto.' },
   ],
   closing: 'Nenhuma dessas decisões se resolve só pelo calendário. Elas se resolvem olhando a planta.',
   button: 'Quero acompanhamento na minha área',

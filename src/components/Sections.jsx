@@ -1,22 +1,27 @@
 import { useState } from 'react'
-import { about, diff, faq, finalCta, pains, proof, steps } from '../content.js'
+import { about, diff, faq, finalCta, footer, pains, proof, steps } from '../content.js'
 import { track } from '../lib/tracking.js'
-import { CheckIcon, CtaButton, Media, PlayIcon, Reveal, XIcon } from './ui.jsx'
+import { CheckIcon, CtaButton, InstagramIcon, Media, PlayIcon, Reveal, XIcon } from './ui.jsx'
 import LeadForm from './LeadForm.jsx'
 
 /* ───────────── 02 · Prova de campo ───────────── */
+// ao tocar um vídeo, pausa os outros da página
+const pauseOthers = (e) => document.querySelectorAll('video').forEach((v) => { if (v !== e.currentTarget) v.pause() })
+
 function VideoCard({ video, index }) {
   const [playing, setPlaying] = useState(false)
-  const play = () => { if (!video.src) return; setPlaying(true); track('video_play', { video: video.caption }) }
+  const label = video.caption || video.label
+  const play = () => { if (!video.src) return; setPlaying(true); track('video_play', { video: label }) }
   return (
     <figure className="w-[78%] shrink-0 snap-center sm:w-[46%] md:w-auto">
       <div className="relative aspect-[9/16] overflow-hidden rounded-2xl bg-mata shadow-xl ring-1 ring-white/10">
         {playing ? (
           // carrega o vídeo só ao dar play (economia de dados no 4G do campo)
-          <video src={video.src} poster={video.poster || undefined} controls autoPlay playsInline preload="none" className="h-full w-full object-cover" />
+          <video src={video.src} poster={video.poster || undefined} controls autoPlay playsInline preload="none"
+            onPlay={pauseOthers} aria-label={label} className="h-full w-full object-cover" />
         ) : (
           <button type="button" onClick={play} disabled={!video.src}
-            aria-label={video.src ? `Assistir: ${video.caption}` : `${video.caption} (vídeo em edição)`}
+            aria-label={video.src ? `Assistir: ${label}` : `${label} (vídeo em edição)`}
             className="group absolute inset-0 h-full w-full disabled:cursor-default">
             <Media src={video.poster} alt="" label={video.src ? '' : 'Vídeo em edição'} />
             <span className="absolute inset-0 bg-gradient-to-t from-mata/80 via-transparent to-transparent" />
@@ -26,9 +31,11 @@ function VideoCard({ video, index }) {
           </button>
         )}
       </div>
-      <figcaption className="mt-3 text-[0.95rem] font-medium text-creme/85">
-        <span className="mr-2 font-display font-bold text-manga">0{index + 1}</span>{video.caption}
-      </figcaption>
+      {video.caption && (
+        <figcaption className="mt-3 text-[0.95rem] font-medium text-creme/85">
+          <span className="mr-2 font-display font-bold text-manga">0{index + 1}</span>{video.caption}
+        </figcaption>
+      )}
     </figure>
   )
 }
@@ -42,18 +49,21 @@ export function Proof() {
         <div className="-mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0"
           role="list" aria-label="Vídeos de campo">
           {proof.videos.map((v, i) => (
-            <Reveal key={v.caption} delay={i * 90} className="contents md:block" role="listitem"><VideoCard video={v} index={i} /></Reveal>
+            <Reveal key={v.src} delay={i * 90} className="contents md:block" role="listitem"><VideoCard video={v} index={i} /></Reveal>
           ))}
         </div>
         <p className="mt-2 text-center text-sm text-creme/50 md:hidden" aria-hidden="true">Deslize para o lado →</p>
 
-        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3" aria-label="Fotos de campo">
-          {proof.photos.map((p, i) => (
-            <Reveal as="li" key={p.alt} delay={(i % 3) * 80} className="aspect-[4/3] overflow-hidden rounded-xl">
-              <Media src={p.src} alt={p.alt} className="transition-transform duration-700 hover:scale-105" />
-            </Reveal>
-          ))}
-        </ul>
+        <Reveal className="mt-12 flex flex-col items-start gap-5 rounded-3xl bg-white/5 p-7 ring-1 ring-white/10 sm:p-9 md:flex-row md:items-center md:justify-between">
+          <p className="max-w-xl font-display text-2xl font-bold leading-snug">{proof.instagram.text}</p>
+          <a href={footer.instagram.url} target="_blank" rel="noopener"
+            onClick={() => track('instagram_click', { location: 'campo' })}
+            className="group btn-primary w-full shrink-0 md:w-auto">
+            <InstagramIcon className="h-5 w-5" />
+            {proof.instagram.button}
+            <span className="sr-only"> {footer.instagram.handle} (abre em nova aba)</span>
+          </a>
+        </Reveal>
 
         {proof.testimonials.length > 0 && (
           <div className="mt-16">
@@ -116,14 +126,9 @@ export function Pains() {
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           {pains.items.map((p, i) => (
             <Reveal key={p.title} delay={(i % 2) * 100}
-              className="group flex gap-5 rounded-2xl bg-creme p-5 ring-1 ring-mata/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-6">
-              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl sm:h-28 sm:w-28">
-                <Media src={p.src} alt={p.title} label="Foto" />
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-mata">{p.title}</h3>
-                <p className="mt-2 text-[0.98rem] leading-relaxed text-mata/75">{p.text}</p>
-              </div>
+              className="group rounded-2xl bg-creme p-5 ring-1 ring-mata/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-6">
+              <h3 className="text-xl font-bold text-mata">{p.title}</h3>
+              <p className="mt-2 text-[0.98rem] leading-relaxed text-mata/75">{p.text}</p>
             </Reveal>
           ))}
         </div>

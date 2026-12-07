@@ -34,7 +34,7 @@ Chegam no Pixel como `trackCustom` e no GA4 como eventos com o mesmo nome:
 | `video_play` | Play em vídeo da seção de campo | `video` |
 | `faq_open` | Abriu pergunta frequente | `question` |
 | `whatsapp_click` | Clique em link de WhatsApp | `from` |
-| `instagram_click` | Clique no Instagram do rodapé | — |
+| `instagram_click` | Clique no Instagram (rodapé ou botão da seção de campo) | `location` (campo; vazio = rodapé) |
 
 No GA4 o envio também gera `generate_lead`. Marque esse evento como **evento principal (conversão)** em Admin → Eventos.
 

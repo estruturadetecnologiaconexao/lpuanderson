@@ -7,11 +7,9 @@ import { Footer, StickyCta } from './components/Chrome.jsx'
 import ThankYou from './pages/ThankYou.jsx'
 import Privacy from './pages/Privacy.jsx'
 import DiagonalBand from './components/DiagonalBand.jsx'
-import { useDiagonalGallery } from './hooks/useDiagonalGallery.js'
 
 function Landing() {
   useEffect(() => { document.title = 'Uanderson Souza · Consultoria em manejo da manga no Vale do São Francisco' }, [])
-  useDiagonalGallery() // fotos da seção 02 em diagonal
   return (
     <>
       <Header />
